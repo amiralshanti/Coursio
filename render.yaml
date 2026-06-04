@@ -1,0 +1,66 @@
+# Render Blueprint for the Coursio backend (Express + MongoDB).
+# The frontend is deployed separately on Vercel (see DEPLOY.md).
+#
+# To use: in the Render dashboard, New → Blueprint, point it at this repo.
+# Render will create the service below; fill in the secret env vars
+# (marked `sync: false`) in the dashboard after the first deploy.
+services:
+  - type: web
+    name: coursio-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000 # Render injects PORT; the app reads process.env.PORT
+      # ── Secrets — set these in the Render dashboard, never commit them ──
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRE
+        value: 30d
+      - key: JWT_COOKIE_EXPIRE
+        value: "30"
+      - key: CLIENT_URL # your Vercel/custom frontend domain, e.g. https://coursio.com
+        sync: false
+      - key: PAYPAL_MODE
+        value: live
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+      - key: PAYPAL_WEBHOOK_ID # from PayPal Developer dashboard → your app → Webhooks
+        sync: false
+      - key: CLOUDFLARE_R2_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_R2_ACCESS_KEY_ID
+        sync: false
+      - key: CLOUDFLARE_R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: CLOUDFLARE_R2_BUCKET_NAME
+        value: coursio
+      - key: CLOUDFLARE_R2_PUBLIC_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_EMAIL
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
